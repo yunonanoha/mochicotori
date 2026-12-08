@@ -9,11 +9,6 @@ const { v4: uuidv4 } = require('uuid');
 
 const app = express();
 
-app.get('/robots.txt', (req, res) => {
-    res.type('text/plain');
-    res.send("User-agent: *\nAllow: /");
-});
-
 app.use((req, res, next) => {
   // hostnameだけでなく、独自ドメインじゃない場合は全部飛ばすという考え方
   if (req.hostname.includes('onrender.com')) {
