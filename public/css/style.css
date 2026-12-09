@@ -2411,6 +2411,7 @@ a { color: var(--link); }
 #createRoom #roomLink { background: var(--surface2); }
 #items h2 { border-bottom-color: var(--border); }
 .toTop, .aboutLinks, footer { border-top-color: var(--border); }
+footer { background: transparent; }
 #createRoom .middleLinks, #createRoom .anotherRoom, #login .anotherRoom { border-color: var(--border); }
 
 /* パネル類 */
