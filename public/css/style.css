@@ -1192,6 +1192,7 @@ border-bottom: 1px solid #eee; /* 薄いグレーの線 */
     display: flex;
     flex-direction: column;
 }
+#resWinners span { color: #FFD700; text-shadow: 0 0 10px rgba(255,215,0,0.5); }
 /* 採点 */
 #gameScoreSelect{
     font-size: 2rem;
@@ -2247,3 +2248,315 @@ footer p {
     overflow-y: auto; /* 必要ならスクロールさせる */
     }
 }
+
+
+/* ============================================================
+   MOCHICOTORI カラーテーマ（theme.css）
+   既存CSSの一番最後に貼るだけで動く追記用ファイル。
+   色の微調整は各テーマの変数だけ触ればOK。
+   ============================================================ */
+
+/* ---------- テーマ定義 ---------- */
+:root { /* 白（現行そのまま） */
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --surface2: #eeeeee;
+  --text: #222222;
+  --text-sub: #666666;
+  --border: #dddddd;
+  --tab: #dddddd;
+  --tab-text: #222222;
+  --tab-active: #3498db;
+  --tab-active-text: #ffffff;
+  --accent: #2ecc71;
+  --accent-hover: #27ae60;
+  --accent-text: #ffffff;
+  --bubble: rgba(40, 40, 40, 0.98);
+  --bubble-text: #ffffff;
+  --bubble-border: #555555;
+  --link: #007bff;
+  --side-btn: #555555;
+  --side-btn-text: #ffffff;
+  /* リザルト画面（現行の黒＋金） */
+  --res-bg1: #2c2c2c;
+  --res-bg2: #1a1a1a;
+  --res-border: #d4af37;
+  --res-text: #f0f0f0;
+  --res-score: #ffeb3b;
+  --res-panel: #333333;
+  --res-scroll: #444444;
+  --res-sub: #aaaaaa;
+}
+
+[data-theme="koyo"] { /* 紅葉 */
+  --bg: #e9d7ab;
+  --surface: #f8efdb;
+  --surface2: #efe0bd;
+  --text: #4a3220;
+  --text-sub: #7a5c38;
+  --border: #cbb27f;
+  --tab: #f1e6cc;
+  --tab-text: #4a3220;
+  --tab-active: #d9a441;
+  --tab-active-text: #4a3220;
+  --accent: #c8501b;
+  --accent-hover: #a63f12;
+  --accent-text: #ffffff;
+  --bubble: rgba(58, 42, 26, 0.98);
+  --bubble-text: #ffffff;
+  --bubble-border: #2e2013;
+  --link: #c96a1e;
+  --side-btn: #6b5138;
+  --side-btn-text: #ffffff;
+  /* リザルト画面（ライト反転） */
+  --res-bg1: #f3e5c3;
+  --res-bg2: #eddcb4;
+  --res-border: #c8501b;
+  --res-text: #4a3220;
+  --res-score: #c8501b;
+  --res-panel: #e3d0a4;
+  --res-scroll: #dfc48c;
+  --res-sub: #7a5c38;
+}
+
+[data-theme="starryNight"] { /* 星夜月 */
+  --bg: #0d1330;
+  --surface: #1a2348;
+  --surface2: #232c58;
+  --text: #e6e9f5;
+  --text-sub: #a7aed0;
+  --border: #8a7433;
+  --tab: #232c58;
+  --tab-text: #e6e9f5;
+  --tab-active: #c0c6d4;
+  --tab-active-text: #101736;
+  --accent: #c9a227;
+  --accent-hover: #a8861c;
+  --accent-text: #101736;
+  --bubble: rgba(37, 47, 94, 0.98);
+  --bubble-text: #e6e9f5;
+  --bubble-border: #c9a227;
+  --link: #d9b84a;
+  --side-btn: #2a3468;
+  --side-btn-text: #e6e9f5;
+  /* リザルト画面（深紺＋金、見出しは銀想定） */
+  --res-bg1: #141b3d;
+  --res-bg2: #0c1128;
+  --res-border: #c9a227;
+  --res-text: #e6e9f5;
+  --res-score: #e3c565;
+  --res-panel: #232c58;
+  --res-scroll: #1a2348;
+  --res-sub: #a7aed0;
+}
+
+[data-theme="ohimesama"] { /* お姫様 */
+  --bg: #fbe9ef;
+  --surface: #fff7fa;
+  --surface2: #fadce6;
+  --text: #5c2e3e;
+  --text-sub: #9c6478;
+  --border: #f3c6d3;
+  --tab: #fadce6;
+  --tab-text: #5c2e3e;
+  --tab-active: #e87a9c;
+  --tab-active-text: #ffffff;
+  --accent: #d14d7e;
+  --accent-hover: #b93a68;
+  --accent-text: #ffffff;
+  --bubble: rgba(122, 48, 73, 0.98);
+  --bubble-text: #ffffff;
+  --bubble-border: #5c2e3e;
+  --link: #c24b78;
+  --side-btn: #b08a99;
+  --side-btn-text: #ffffff;
+  /* リザルト画面（ライトなピンク） */
+  --res-bg1: #fdeef3;
+  --res-bg2: #fbe0ea;
+  --res-border: #d14d7e;
+  --res-text: #5c2e3e;
+  --res-score: #d14d7e;
+  --res-panel: #f6d3de;
+  --res-scroll: #f5cfdd;
+  --res-sub: #9c6478;
+}
+
+/* ---------- 共通の置き換え ---------- */
+body { background: var(--bg); color: var(--text); }
+body.createRoom { background: var(--bg); color: var(--text); }
+
+#createRoom, #login, #room, #about, .columnTop, .column {
+  background: var(--surface);
+}
+
+/* 吹き出し */
+#explanation {
+  background-color: var(--bubble);
+  color: var(--bubble-text);
+  border-color: var(--bubble-border);
+}
+#explanation::before {
+  border-color: transparent transparent transparent var(--bubble);
+}
+
+/* モードタブ＆作成ボタン */
+#createRoom .mode-btn { background: var(--tab); color: var(--tab-text); }
+#createRoom .mode-btn.active { background: var(--tab-active); color: var(--tab-active-text); }
+#createRoom button.createRoomBtn { background: var(--accent); color: var(--accent-text); }
+#createRoom button.createRoomBtn:hover { background: var(--accent-hover); }
+
+/* リンク・脇ボタン・区切り線 */
+a { color: var(--link); }
+.anotherRoom button { background-color: var(--side-btn); color: var(--side-btn-text); }
+#createRoom #roomLink { background: var(--surface2); }
+#items h2 { border-bottom-color: var(--border); }
+.toTop, .aboutLinks, footer { border-top-color: var(--border); }
+#createRoom .middleLinks, #createRoom .anotherRoom, #login .anotherRoom { border-color: var(--border); }
+
+/* パネル類 */
+#items { color: var(--text); }
+#settingsPanel { background: var(--surface); color: var(--text); border-color: var(--border); }
+#settingsPanel h3 { color: var(--text); }
+#uploadArea p, #textArea p { color: var(--text-sub); }
+#chatArea { background: var(--surface); border-color: var(--border); }
+#messages li { border-bottom-color: var(--border); }
+.modal-content { background: var(--surface); color: var(--text); }
+#voteText, #ratingMsg, #ratingText { color: var(--text); }
+
+
+/* ---------- 星夜月だけ：暗背景で沈む文字・入力欄の救済 ---------- */
+[data-theme="starryNight"] input,
+[data-theme="starryNight"] textarea,
+[data-theme="starryNight"] select:not(#gameScoreSelect) {
+  background-color: var(--surface2);
+  color: var(--text);
+  border-color: #3a4680;
+}
+[data-theme="starryNight"] #voteText,
+[data-theme="starryNight"] #ratingMsg,
+[data-theme="starryNight"] #ratingText { color: #333; }
+
+/* ---------- リザルト画面 ---------- */
+#finalResultSection {
+  background: linear-gradient(135deg, var(--res-bg1) 0%, var(--res-bg2) 100%);
+  border-color: var(--res-border);
+  color: var(--res-text);
+}
+#finalResultSection::-webkit-scrollbar-thumb {
+  background: var(--res-border);
+  border-color: var(--res-bg2);
+}
+#avgScoreDisplay { color: var(--res-score); }
+#firstofStar { color: var(--res-score); }
+#resScoreDetails { background: var(--res-panel); color: var(--res-sub); }
+#resCardScroll { background-color: var(--res-scroll); border-color: var(--res-scroll); }
+#resCardScroll .card-footer-text { color: var(--res-text); }
+.ss-logo-area { border-top-color: var(--res-panel); }
+.ss-title { color: var(--res-text); }
+.ss-subtitle { color: var(--res-sub); }
+
+/* ---------- テーマ切り替えセレクト ---------- */
+.theme-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 8px 38px 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.theme-select:hover {
+  border-color: var(--tab-active);
+}
+.theme-select:focus {
+  outline: none;
+  border-color: var(--tab-active);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+/* 星月夜だけ矢印を明るい色に */
+[data-theme="starryNight"] .theme-select {
+  background-color: #26325c;   /* 代わりに無地の紺 */
+}
+
+/* トリ画像＋その下にセレクトを置く縦積みラッパー */
+.tori-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* PC：ロゴ大きめ、セレクト小さめ */
+#room #topLogo { width: 84px; }  /* 元は60px */
+#room .theme-select {
+  font-size: 0.8rem;
+  padding: 5px 30px 5px 12px;
+  background-position: right 10px center;
+}
+
+/* スマホ：もう気持ち強めに */
+@media (max-width: 768px) {
+  #room #topLogo { width: 96px; }
+  #room .theme-select {
+    font-size: 0.75rem;
+    padding: 4px 26px 4px 10px;
+    background-position: right 8px center;
+  }
+}
+
+/*テキストボックス中央寄せ*/
+.theme-select { text-align: center; padding: 8px 38px 8px 16px; }
+/*.theme-select option { text-align: left; }*/
+
+/* PC：同化 */
+.member-container { background: transparent; }
+
+/* タブレット以下：パネルを出す＆右上の文字群を右寄せ */
+@media (max-width: 1280px) {
+  #room .member-container { background: var(--surface2); }
+    .tori-side {
+  margin-right: auto;
+  margin-left: 10px; 
+}
+
+#room #topDetails {
+  margin-left: auto;
+  margin-right: 10px; 
+  align-items: flex-end;
+  text-align: right;
+}
+}
+
+[data-theme="starryNight"] .theme-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e8c96a' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px;
+}
+[data-theme="koyo"] .theme-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23c65a33' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+[data-theme="ohimesama"] .theme-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23cc5e8a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+[data-theme="koyo"] #resWinners * { color: #d96a06 !important; text-shadow: 0 0 18px rgba(217,106,6,.5) !important; }
+[data-theme="ohimesama"] #resWinners * { color: var(--res-score) !important; text-shadow: 0 0 18px rgba(209,77,126,.45) !important; }
+[data-theme="koyo"] #resStarList *:not(#firstofStar),
+[data-theme="ohimesama"] #resStarList *:not(#firstofStar) { color: var(--res-text) !important; }
+[data-theme="koyo"] #finalGameScoreResult,
+[data-theme="ohimesama"] #finalGameScoreResult { border-bottom-color: var(--res-border) !important; }
+[data-theme="koyo"] #resCardScroll,
+[data-theme="ohimesama"] #resCardScroll { border: 1px solid var(--res-border); }
+
+/*コラムページ用*/
+.column-head { display: flex; align-items: center; }
+.column-head .theme-select { margin-left: auto; }

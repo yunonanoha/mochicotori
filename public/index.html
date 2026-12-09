@@ -27,6 +27,9 @@
     <link rel="stylesheet" href="css/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://kit.fontawesome.com/7f39a6d40a.js" crossorigin="anonymous"></script>
+    <script src="/theme.js"></script> 
+    
+    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mochicotori-theme')||'white');}catch(e){}</script>
     </head>
 <body class="createRoom">
 <div id="createRoom">
@@ -34,7 +37,15 @@
     <h1 style="margin: 0; font-size: 1.5rem;">MOCHICOTORI</h1>    
     <p id="explanation"
        onclick="handleToggleExplanation(event)">MOCHICOTORIは、代表者が持ち込んだ画像群を使って遊ぶしりとりゲームの「モチコトリ」をはじめ、しりとり対戦ゲーム2種 + 言葉や物語を完成させる協力ゲーム2種 の全4モードを完全無料・ログイン不要で遊べるブラウザパーティーゲーム(ボードゲーム)サイトだよ！</p>
-<img class="logo-Mochicotori" src="img/MOCHICOTORI.png" alt="MOCHICOTORI(モチコトリ) - 持込画像しりとり フレンドにURLを共有して4モードのパーティーゲームを無料でプレイ！" title="MOCHICOTORI" onclick="handleToggleExplanation(event)">
+<div class="tori-side">
+  <img class="logo-Mochicotori" src="img/MOCHICOTORI.png" alt="..." title="MOCHICOTORI" onclick="handleToggleExplanation(event)">
+<select class="theme-select" aria-label="カラーテーマ">
+  <option value="white">白</option>
+  <option value="starryNight">星月夜</option>
+  <option value="ohimesama">お姫様</option>
+  <option value="koyo">紅葉</option>
+</select>
+</div>
 </div>    
     
 <div class="setup-layout-wrapper">

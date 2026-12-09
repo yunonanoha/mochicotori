@@ -28,6 +28,9 @@
     <link rel="stylesheet" href="../css/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://kit.fontawesome.com/7f39a6d40a.js" crossorigin="anonymous"></script>
+    <script src="/theme.js"></script> 
+    
+    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mochicotori-theme')||'white');}catch(e){}</script>
 </head>
 <body>
     
@@ -86,7 +89,17 @@
     <div id="lefts">
         <h2 id="roomTitle">
             <div id="roomInfo">
+                
+<div class="tori-side">
                 <img id="topLogo" class="logo-Mochicotori block" src="../img/MOCHICOTORI.png" alt="ロゴ" title="出るべき画面が出てないときは、「デッキ残り」「退室」の間にある同期ボタンを押してみてね！">
+<select class="theme-select" aria-label="カラーテーマ">
+  <option value="white">白</option>
+  <option value="starryNight">星月夜</option>
+  <option value="ohimesama">お姫様</option>
+  <option value="koyo">紅葉</option>
+</select>
+</div>    
+    
                 <div id="topDetails">
                 <div id="topDetails" class="flex">
                     <span id="copyRoomIdWrapper" style="cursor: pointer; position: relative;" title="クリックでURLをコピー">
@@ -110,6 +123,7 @@
 </div>
     <button id="leaveBtn">退室</button>
 </div>
+    
         
         <div class="member-container" style="display: flex; gap: 20px;">
             <div>
@@ -1365,7 +1379,7 @@ if (winnersEl) {
         }
         const names = winnersList.map(w => (typeof w === 'string' ? w : w.name));
         const htmlContent = names.length > 0 ? names.join(' & ') : "なし";
-        winnersEl.innerHTML = `<span style="color:#FFD700 !important;">${htmlContent}</span>`;
+        winnersEl.innerHTML = `<span>${htmlContent}</span>`;
     } else {
         // しりとり以外なら「勝者」という見出し自体を隠す
         if (winnersTitleEl) winnersTitleEl.style.display = 'none';

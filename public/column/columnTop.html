@@ -27,11 +27,23 @@
     <link rel="stylesheet" href="/css/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://kit.fontawesome.com/7f39a6d40a.js" crossorigin="anonymous"></script>
+    <script src="/theme.js"></script> 
+    
+    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mochicotori-theme')||'white');}catch(e){}</script>
     </head>
 <body>
 <div class="columnTop">
 
-<h2>コラム</h2>    
+<div class="column-head">
+<h2>コラム</h2>
+<select class="theme-select" aria-label="カラーテーマ">
+  <option value="white">白</option>
+  <option value="starryNight">星月夜</option>
+  <option value="ohimesama">お姫様</option>
+  <option value="koyo">紅葉</option>
+</select>
+</div>        
+    
 <div class="columnList">
 <a href="../column/column1_LMochicotori.html">[26.4.17] このモードをもっと楽しむ！　～モチコトリモード編～</a><br>
 <a href="../column/column2_LStory.html">[26.4.17] このモードをもっと楽しむ！　～ストーリーモード編～</a><br>
