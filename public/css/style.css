@@ -542,7 +542,7 @@ text-align: left;}
   }
 
 #createRoom .logo-Mochicotori {
-    width: 120px;
+    width: 200px;
     height: auto;
     object-fit: contain;
 }
@@ -2522,7 +2522,7 @@ a { color: var(--link); }
 /* タブレット以下：パネルを出す＆右上の文字群を右寄せ */
 @media (max-width: 1280px) {
   #room .member-container { background: var(--surface2); }
-    .tori-side {
+#room .tori-side {
   margin-right: auto;
   margin-left: 10px; 
 }
@@ -2560,3 +2560,33 @@ a { color: var(--link); }
 /*コラムページ用*/
 .column-head { display: flex; align-items: center; }
 .column-head .theme-select { margin-left: auto; }
+
+/* 星月夜：吹き出しのツノにも金の枠を付ける */
+[data-theme="starryNight"] #explanation::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  border-style: solid;
+  border-width: 11px 10px;
+  border-color: transparent transparent transparent var(--bubble-border);
+  z-index: -1;
+}
+@media (max-width: 768px) {
+  /* スマホでもツノの色をテーマに合わせる */
+  #explanation::before {
+    border-color: var(--bubble) transparent transparent transparent !important;
+  }
+  /* 星月夜：下向きツノにも金の枠 */
+  [data-theme="starryNight"] #explanation::after {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 11px;
+    border-color: var(--bubble-border) transparent transparent transparent;
+  }
+}
+
+
+}
