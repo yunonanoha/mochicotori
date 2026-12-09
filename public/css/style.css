@@ -2438,6 +2438,10 @@ footer { background: transparent; }
 [data-theme="starryNight"] #ratingText { color: #333; }
 
 /* ---------- リザルト画面 ---------- */
+
+[data-theme="koyo"] #resCardScroll .card-stars .star-rating,
+[data-theme="ohimesama"] #resCardScroll .card-stars .star-rating { color: var(--res-text); }
+
 #finalResultSection {
   background: linear-gradient(135deg, var(--res-bg1) 0%, var(--res-bg2) 100%);
   border-color: var(--res-border);
