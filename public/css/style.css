@@ -25,14 +25,9 @@ body {
     color:#5865F2;
 }
 
-/* ゲーム画面のボタン・画像・カード・操作系だけ選択禁止（文章はコピー可） */
-#room button,
-#modalOverlay button,
-#gameEndModal button,
-#reShowResultBtn,
-#room img,
-#modalOverlay img,
-#gameEndModal img,
+/* ボタン・画像・カード・操作系だけ選択禁止（文章はコピー可） */
+button,
+img,
 #room .card,
 #room .card-wrapper,
 #modalOverlay .card,
@@ -41,15 +36,13 @@ body {
 #btnBecomePlayer,
 #btnBecomeObserver,
 #sync-refresh-btn,
-#ratingButtons{
+#ratingButtons {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
-#room img,
-#modalOverlay img,
-#gameEndModal img {
+img {
   -webkit-user-drag: none;
 }
 
