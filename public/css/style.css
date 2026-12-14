@@ -24,6 +24,35 @@ body {
     padding:12px;
     color:#5865F2;
 }
+
+/* ゲーム画面のボタン・画像・カード・操作系だけ選択禁止（文章はコピー可） */
+#room button,
+#modalOverlay button,
+#gameEndModal button,
+#reShowResultBtn,
+#room img,
+#modalOverlay img,
+#gameEndModal img,
+#room .card,
+#room .card-wrapper,
+#modalOverlay .card,
+#gameEndModal .card,
+#handReduceArea,
+#btnBecomePlayer,
+#btnBecomeObserver,
+#sync-refresh-btn,
+#ratingButtons{
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#room img,
+#modalOverlay img,
+#gameEndModal img {
+  -webkit-user-drag: none;
+}
+
 footer img{display:none;}
 /* アドセンス広告ユニットに上下の大きな余白を作る */
 .adsbygoogle {
