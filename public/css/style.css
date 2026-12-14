@@ -28,6 +28,7 @@ body {
 /* ボタン・画像・カード・操作系だけ選択禁止（文章はコピー可） */
 button,
 img,
+.mode-btn,
 #room .card,
 #room .card-wrapper,
 #modalOverlay .card,
