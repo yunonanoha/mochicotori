@@ -44,7 +44,8 @@ const MODE_SETTINGS = {
       deco: false, 
       star5: false, 
       score100: false 
-    }
+    },
+  locks: ['finishType','turnBased','secretCard','shiritori','vote','pass','exchange','deco']
   },
   story: {
     label: 'ストーリー',
@@ -60,7 +61,8 @@ const MODE_SETTINGS = {
       deco: false, 
       star5: false, 
       score100: true 
-    }
+    },
+      locks: ['finishType','turnBased','shiritori','vote','pass','deco']
   },
   word: {
     label: 'ワード',
@@ -76,7 +78,9 @@ const MODE_SETTINGS = {
       deco: true, 
       star5: false, 
       score100: true 
-    }
+    },
+  locks: ['finishType', 'turnBased', 'secretCard', 'shiritori', 'vote', 'pass', 'like', 'deco']
+
   },
   chain: {
     label: 'チェーン',
@@ -92,7 +96,8 @@ const MODE_SETTINGS = {
       deco: false, 
       star5: false, 
       score100: true 
-    }
+    },
+      locks: ['finishType','turnBased','secretCard','shiritori','pass','exchange','vote','deco']
   }
 };
 
@@ -153,6 +158,13 @@ function startGameLogic(roomId, data, socket) {
     if (incomingOptions.options) {
         room.options = { ...room.options, ...incomingOptions.options };
     }
+    
+    // 🚩 ロック項目はモードのデフォルトで強制する（古いパネル値の混入防止）
+(modeSetting.locks || []).forEach(key => {
+    if (key in modeSetting.defaults) {
+        room.options[key] = modeSetting.defaults[key];
+    }
+});
 
     // ▼ ここに全モード対応の HAND_SIZE 計算を追加 ▼
     const reduce = Math.min(4, Math.max(0, parseInt(room.options.handReduce, 10) || 0));
