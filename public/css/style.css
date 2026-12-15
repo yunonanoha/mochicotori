@@ -1871,6 +1871,13 @@ footer p {
         text-align: left;
     }
     
+/*    コピーメッセージ*/
+    #copyMessage {
+    left: auto !important;
+    right: 0;
+  }  
+    
+    
 }
 
 
@@ -1881,12 +1888,7 @@ footer p {
     /* コピーボタン */
 .copy-btn {
     gap: 0px;
-}
-
-#copyMessage {
-    left: auto !important;
-    right: 0;
-  }    
+}  
     
 #toMOCHICOTORI{font-size:.9em;}
 
