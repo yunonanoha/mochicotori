@@ -818,8 +818,8 @@ const base = "あいうえおかきくけこさしすせそたちつてとなに
     ["5", "6", "7+"].forEach(n => finalDeck.push(`text:${n}`, `text:${n}`));
     // 行カード
     ["あ行", "か行", "さ行", "た行", "な行", "は行", "ま行", "や行", "ら行"].forEach(r => finalDeck.push(`text:${r}`));
-    // 🚩 【新ルール】列カード（母音縛り）
-    ["あ列", "い列", "う列", "え列", "お列"].forEach(c => finalDeck.push(`text:${c}`));   } 
+    // 🚩 【新ルール】段カード（母音縛り）
+    ["あ段", "い段", "う段", "え段", "お段"].forEach(c => finalDeck.push(`text:${c}`));   } 
     else {
         // 持ち込み文章の処理
         if (rawTextDeck) {
